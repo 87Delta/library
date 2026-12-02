@@ -59,3 +59,33 @@ body {
   height: auto;
   transform: translateX(-50%);
 }
+
+/*Nav menu*/
+
+.top-links {
+  position: fixed;        /* Stays pinned in the upper-right corner */
+  top: 16px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;              /* Even spacing between About, Why, and Contact */
+  z-index: 20;            /* Keeps links clickable above the background */
+}
+
+.top-links a {
+  color:#71129d;
+  font-size: 18px;
+  text-decoration: none;
+  font-weight: 600px;
+  padding: 10px;
+  margin:auto;
+  white-space: nowrap;    /* Prevents single words from breaking onto two lines */
+}
+
+.top-links a:hover {
+  color: rgb(134, 37, 37);
+}
+
+.top-links a:active {
+  color: rgb(182, 39, 39);
+}
