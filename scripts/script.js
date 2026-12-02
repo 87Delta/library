@@ -25,7 +25,14 @@ function displaySignUp() {
 }
 
 function logInBtnClick(){
-  displayLogIn()
+  displayLogIn();
+
+  if (loginForm.value === userInput.value) {
+    alert("Welcome back, " + userInput.value + "!");
+    window.location.href = "library_internal.html"; // Redirect to the internal library page
+  } else {
+    alert("Incorrect email or username. Please try again.");
+  }
 }
 
 function displayLogIn(){
@@ -33,6 +40,32 @@ function displayLogIn(){
   document.querySelector(".signupCard").style.display = "none";
   document.querySelector("#account").style.display = "none";
 }
+
+/* my attempt to close the login/signup cards. Correct implementation is below.
+function closeLoginSignup() {
+  window.addEventListener("click",(event) => {
+    if (event.target === document.querySelector(".library-hero")) {
+      document.querySelector(".loginCard").style.display = "none";
+      document.querySelector(".signupCard").style.display = "none";
+      document.querySelector("#account").style.display = "grid";
+    }
+  })
+}*/
+
+//closes the login and signup cards when clicking outside of them
+function closeAuthCards() {
+  document.querySelector(".signupCard").style.display = "none";
+  document.querySelector(".loginCard").style.display = "none";
+  document.querySelector("#account").style.display = "";
+}
+
+document.addEventListener("click", (event) => {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  if (target.closest(".signupCard, .loginCard, #account")) return;
+
+  closeAuthCards();
+});
 
 //handles change library Name
 function userLibrary(){

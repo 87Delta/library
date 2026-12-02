@@ -321,8 +321,9 @@ inset -5px -5px 10px #ffffff;
 }
 
 /*Desktop*/
-@media (min-width: 768px) {
+/* Desktop / Landscape */
+@media (min-width: 768px) and (orientation: landscape) {
   body {
-    background-position: center 40%;
+    background-image: url('./assests/images/libraryDay_Desktop.png');
   }
 }
