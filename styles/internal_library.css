@@ -1,0 +1,36 @@
+.window-bg{
+  display: grid;
+  place-items: center; /* Align items to the center of the grid cell */
+  height: 1000px;
+  border: 1px solid black;  /*remove after testing */
+  overflow: hidden; /* Hide any overflow content */
+  
+}
+
+#weather {
+  display: flex;
+  size: 10%;
+  margin: 10px;
+  padding: 40px;
+  width: 30%;
+  z-index: -2;
+  left: 100px;
+  right: 100px;
+}
+
+body{
+  background-image: url('../assests/images/library_internal (1).png');
+  background-position: center;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+#dog {
+  display: grid;
+  place-items: center; /* Align items to the center of the grid cell */
+  border: 1px solid black;  /*remove after testing */
+  size: 10%;
+  z-index: 1;
+  position: center;
+}
