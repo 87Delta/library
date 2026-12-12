@@ -42,6 +42,7 @@ body {
   width: 36.6%;
   height: 60.5%;
   object-fit: cover;
+  image-rendering: pixelated;
 }
 
 #library-background {
@@ -88,4 +89,12 @@ body {
 
 .top-links a:active {
   color: rgb(182, 39, 39);
+}
+
+#addToLibrary {
+  text-decoration: none;
+  font-size: 18px;
+  background: none;
+  border: none;
+  color:rgb(161, 220, 51)
 }

@@ -68,5 +68,54 @@ async function weatherBehindWindow() {
   }
 }
 
+function updateWindowImage(){
+  const date = new Date();
+  const season = date.getMonth();
+  const seasonImage = document.getElementById("weather"); // Get the image element - seasonImage has id weather
+
+  if (!seasonImage) {
+    console.error("Could not find image element with ID weather");
+    return;
+  } 
+  else if (season <= 1 || season === 11){
+    seasonImage.src = "../assests/gifs/winter.gif";
+  }
+  else if (season >= 2 && season <= 4){
+    seasonImage.src = "../assests/gifs/spring.gif";
+  }
+  else if (season >= 5 && season <= 7){
+    seasonImage.src = "../assests/gifs/summer.gif";
+  }
+  else if (season >= 8 && season <= 10){
+    seasonImage.src = "../assests/gifs/autumn.gif";
+  }
+  else{
+    seasonImage.src = "../assests/gifs/winter.gif";
+  }
+  
+  document.addEventListener("DOMContentLoaded", () => {
+  updateWindowImage();
+});
+}
+
+function addToLibrary() {
+  const booksToLibrary = document.getElementById('addToLibrary');
+  const bookTitle = prompt("Enter the title of the book you want to add to your library:");
+  
+  booksToLibrary.addEventListener('click', (event) => {
+    const newBook = document.createElement('input');
+
+    newBook.placeholder = "Enter book title";
+    //newBook.textContent = bookTitle;
+    //booksToLibrary.after(newBook);
+  })
+
+  if (bookTitle) {
+    // Here you would typically send this data to a server or save it in local storage
+    console.log(`Book added to library: ${bookTitle}`);
+  }
+}
+
 // Don't forget to call the function!
 weatherBehindWindow();
+updateWindowImage();
